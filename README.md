@@ -49,6 +49,12 @@ Ensure you have Perl installed on your system. The script also relies on `curl` 
 
 ## Usage
 
+The PHP views link to the current document in VS Code. By default, the link
+uses the site's root directory. Set `CMACC_VSCODE_ROOT` to the absolute path
+of the checkout on the machine running VS Code if it differs from the server
+path (for example, when using a container). Set it to an empty string to hide
+the link. The checkout must contain the documents under `Doc/`.
+
 To run the script, use the following command:
 
 ```bash

@@ -15,7 +15,7 @@ $text="{<ul type='none'><li>\"edges\" : [ <ul type='none'><li>";
 # First the links (edges):
 
 foreach($contents as $n) {
-        list($k, $v) = array_pad( explode ("=", $n, 2), 2, null);
+        list($k, $v) = array_pad( explode ("=", $n, 2), 2, '');
 
 if(preg_match('/\[(.+?)\]/', $v, $matches)) {
  
@@ -42,7 +42,7 @@ $text = str_replace("ENDEDGES", "<br>]</ul>\"data\" {<ul type='none'><li>", $tex
 
 
 foreach($contents as $n) {
-  list($k, $v) = array_pad( explode ("=", $n, 2), 2, null);
+  list($k, $v) = array_pad( explode ("=", $n, 2), 2, '');
 
 if(preg_match('/\[(.+?)\]/', $v, $matches)) {
 
