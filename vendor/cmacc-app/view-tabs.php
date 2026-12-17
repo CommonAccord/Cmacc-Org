@@ -19,14 +19,9 @@ if (URLFORDOCSINREPO) {
 
 # Open in VSCode: folder of the local checkout; CMACC_VSCODE_ROOT overrides it (empty hides the link)
 
-$_vscodeRoot = getenv('CMACC_VSCODE_ROOT');
-if ($_vscodeRoot === false) {
-  $_vscodeRoot = ROOT;
-}
-if ($_vscodeRoot !== '') {
-  $_vscodePath = str_replace('\\', '/', rtrim($_vscodeRoot, '/\\')) . '/Doc/' . ltrim($dir, '/');
-  $_vscodePath = str_replace(array('%2F', '%3A'), array('/', ':'), rawurlencode($_vscodePath));
-  echo "<a href='vscode://file/" . ltrim($_vscodePath, '/') . "'>(VSCode)</a> ";
+$_vscodeRoot = getenv('CMACC_VSCODE_ROOT') !== false ? getenv('CMACC_VSCODE_ROOT') : '/Users/jgh/Documents/GitHub/CommonAccord-Org';
+if ($_vscodeRoot) {
+  echo  "<a href='vscode://file/" . $_vscodeRoot . "/Doc/$dir'>(VSCode)</a> ";
 }
 
 # echo "<a href=" . URLFORREPO . "/search?utf8=✓&q=" . $dir . ">~PageRank </a>  &emsp; ";
