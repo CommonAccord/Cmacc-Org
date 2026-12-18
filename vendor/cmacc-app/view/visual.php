@@ -1,6 +1,6 @@
 <?php
 
-$htmlHead = shell_exec("perl $lib_path/parser-head.pl " . escapeshellarg("$path/$dir"));
+$htmlHead = run_perl("parser-head.pl", "$path/$dir");
 
 if (strlen($htmlHead) > 5){ 
 
@@ -22,7 +22,7 @@ if (strlen($keyName) < 2) {
   $keyName = "r00t";
 }
 
-$document = shell_exec("perl $lib_path/parser.pl " . escapeshellarg("$path/$dir") . " " . escapeshellarg($keyName));
+$document = run_perl("parser.pl", "$path/$dir", $keyName);
 
 $minDocLength = 1;
 

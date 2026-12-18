@@ -3,7 +3,7 @@
 
 
 $lib_path = LIB_PATH;
-$document = shell_exec("perl $lib_path/parser-kvs.pl " . escapeshellarg("$path/$dir"));
+$document = run_perl("parser-kvs.pl", "$path/$dir");
 
 $minDocLength = 1;
 

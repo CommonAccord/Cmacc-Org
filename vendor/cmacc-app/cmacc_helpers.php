@@ -1,4 +1,5 @@
 <?php
+require_once(LIB_PATH . '/run_perl.php');
 error_reporting(E_ALL);
 $path = ROOT . '/Doc/';
 ini_set("allow_url_include", true);
@@ -86,7 +87,7 @@ switch ($_REQUEST[VIEW]) {
     case 's':
     case 'source':
 
-        if (isset($_REQUEST['submit'])) {
+        if (isset($_REQUEST['submit']) && getenv('CMACC_ALLOW_WEB_SAVE') === '1') {  # off by default: no login protects this
 
             $file_name = $path . $dir;
 
@@ -118,7 +119,7 @@ switch ($_REQUEST[VIEW]) {
    case 'j':
     case 'json':
 
-        if (isset($_REQUEST['submit'])) {
+        if (isset($_REQUEST['submit']) && getenv('CMACC_ALLOW_WEB_SAVE') === '1') {  # off by default: no login protects this
 
             $file_name = $path . $dir;
 
